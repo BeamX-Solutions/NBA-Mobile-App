@@ -9,8 +9,11 @@
  */
 type EngineDocumentType =
   | 'deed_of_assignment'
+  | 'deed_of_assignment_ipoa'
   | 'deed_of_transfer'
+  | 'deed_of_transfer_ipoa'
   | 'deed_of_conveyance'
+  | 'deed_of_conveyance_ipoa'
   | 'deed_of_gift'
   | 'contract_of_sale'
   | 'deed_of_surrender'
@@ -20,6 +23,7 @@ type EngineDocumentType =
   | 'tenancy_agreement'
   | 'deed_of_lease'
   | 'deed_of_sub_lease'
+  | 'irrevocable_power_of_attorney'
   | 'power_of_attorney';
 
 export type UserRole = 'individual' | 'branch_member' | 'branch_admin' | 'super_admin';
@@ -48,8 +52,11 @@ export type TransactionStatus =
  */
 export type DocumentTypeValue =
   | 'deed_of_assignment'
+  | 'deed_of_assignment_ipoa'
   | 'deed_of_transfer'
+  | 'deed_of_transfer_ipoa'
   | 'deed_of_conveyance'
+  | 'deed_of_conveyance_ipoa'
   | 'deed_of_gift'
   | 'contract_of_sale'
   | 'deed_of_surrender'
@@ -59,6 +66,7 @@ export type DocumentTypeValue =
   | 'tenancy_agreement'
   | 'deed_of_lease'
   | 'deed_of_sub_lease'
+  | 'irrevocable_power_of_attorney'
   | 'power_of_attorney';
 
 export interface Branch {
