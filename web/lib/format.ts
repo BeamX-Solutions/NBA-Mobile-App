@@ -29,8 +29,11 @@ export function formatNaira(kobo: number, options?: { showSymbol?: boolean }): s
 /** Mirrors mobile/lib/fees/types.ts. Both read the same document_type enum. */
 export const documentTypeLabels: Record<string, string> = {
   deed_of_assignment: "Deed of Assignment",
+  deed_of_assignment_ipoa: "Deed of Assignment/Irrevocable Power of Attorney",
   deed_of_transfer: "Deed of Transfer",
+  deed_of_transfer_ipoa: "Deed of Transfer/Irrevocable Power of Attorney",
   deed_of_conveyance: "Deed of Conveyance",
+  deed_of_conveyance_ipoa: "Deed of Conveyance/Irrevocable Power of Attorney",
   deed_of_gift: "Deed of Gift",
   contract_of_sale: "Contract of Sale",
   deed_of_surrender: "Deed of Surrender",
@@ -40,7 +43,10 @@ export const documentTypeLabels: Record<string, string> = {
   tenancy_agreement: "Tenancy Agreement",
   deed_of_lease: "Deed of Lease",
   deed_of_sub_lease: "Deed of Sub-Lease",
-  power_of_attorney: "Irrevocable Power of Attorney",
+  irrevocable_power_of_attorney: "Irrevocable Power of Attorney",
+  // The ordinary Power of Attorney, outside the scale. Before 20261128110000
+  // this value was labelled the Irrevocable one; no invoice was ever drawn on it.
+  power_of_attorney: "Power of Attorney",
 };
 
 export function documentLabel(type: string): string {

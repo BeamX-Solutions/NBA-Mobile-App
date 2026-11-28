@@ -35,8 +35,11 @@ const STATUSES = ["awaiting_payment", "pending_verification", "verified", "rejec
 
 const DOCUMENT_TYPES = [
   "deed_of_assignment",
+  "deed_of_assignment_ipoa",
   "deed_of_transfer",
+  "deed_of_transfer_ipoa",
   "deed_of_conveyance",
+  "deed_of_conveyance_ipoa",
   "deed_of_gift",
   "contract_of_sale",
   "deed_of_surrender",
@@ -46,6 +49,7 @@ const DOCUMENT_TYPES = [
   "tenancy_agreement",
   "deed_of_lease",
   "deed_of_sub_lease",
+  "irrevocable_power_of_attorney",
   "power_of_attorney",
 ] as const;
 
