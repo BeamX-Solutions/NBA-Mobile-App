@@ -107,11 +107,16 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
         .select("id", { count: "exact", head: true })
         .eq("role", "branch_member")
         .eq("membership_status", "pending"),
-    ]).then(([branch, pending, requests]) => {
+      // SCN change requests share the Membership Requests page, and its badge.
+      supabase
+        .from("scn_change_requests")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "pending"),
+    ]).then(([branch, pending, requests, scnRequests]) => {
       if (!alive) return;
       setBranchName((branch.data as { name: string } | null)?.name ?? null);
       setPendingCount(pending.count ?? 0);
-      setRequestCount(requests.count ?? 0);
+      setRequestCount((requests.count ?? 0) + (scnRequests.count ?? 0));
     });
 
     return () => {

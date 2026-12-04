@@ -40,13 +40,15 @@ interface CertificateRow {
   issued_at: string;
   revoked_at: string | null;
   revocation_reason: string | null;
+  /** The SCN it was issued with, which a later correction does not change. */
+  scn: string | null;
   transactions: {
     id: string;
     rbin: string | null;
     document_type: string;
     parties: string;
     branch_id: string;
-    profiles: { full_name: string; scn: string | null } | null;
+    profiles: { full_name: string } | null;
   } | null;
 }
 
@@ -67,9 +69,9 @@ export default function CertificatesPage() {
     const { data, error: loadError } = await supabase
       .from("certificates")
       .select(
-        "id, certificate_number, issued_at, revoked_at, revocation_reason, " +
+        "id, certificate_number, issued_at, revoked_at, revocation_reason, scn, " +
           "transactions!inner(id, rbin, document_type, parties, branch_id, " +
-          "profiles!transactions_user_id_fkey(full_name, scn))",
+          "profiles!transactions_user_id_fkey(full_name))",
       )
       .order("issued_at", { ascending: false });
 
@@ -104,7 +106,7 @@ export default function CertificatesPage() {
         (row.transactions?.rbin ?? "").toLowerCase().includes(term) ||
         (row.transactions?.parties ?? "").toLowerCase().includes(term) ||
         (row.transactions?.profiles?.full_name ?? "").toLowerCase().includes(term) ||
-        (row.transactions?.profiles?.scn ?? "").toLowerCase().includes(term)
+        (row.scn ?? "").toLowerCase().includes(term)
       );
     });
   }, [rows, search, status]);
@@ -210,7 +212,7 @@ export default function CertificatesPage() {
                       <td className="px-4 py-3">
                         <p className="text-ink">{txn?.profiles?.full_name ?? "Unknown"}</p>
                         <p className="tabular text-xs text-ink-muted">
-                          {txn?.profiles?.scn ?? "No SCN"}
+                          {row.scn ?? "No SCN"}
                         </p>
                       </td>
                       <td className="px-4 py-3">

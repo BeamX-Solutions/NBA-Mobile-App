@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { ScnChangeRequest } from '@/components/ScnChangeRequest';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { SelectField, TextField } from '@/components/ui/Field';
@@ -213,12 +214,28 @@ export default function EditProfileScreen() {
           autoCapitalize="words"
         />
 
+        {/*
+          Locked even for an approved member: a change goes to the branch as a
+          request (ScnChangeRequest) and applies only once they approve it.
+        */}
         <TextField
           label="Supreme Court Number (SCN)"
           value={profile?.scn ?? 'Not set'}
           locked
-          hint="SCN cannot be changed once verified."
+          hint={
+            profile?.membership_status === 'approved'
+              ? 'To change it, send a request below. Your branch approves it first.'
+              : 'SCN cannot be changed here.'
+          }
         />
+
+        {profile !== null && profile.membership_status === 'approved' && profile.branch_id !== null ? (
+          <ScnChangeRequest
+            userId={profile.id}
+            currentScn={profile.scn}
+            onApproved={refreshProfile}
+          />
+        ) : null}
 
         <TextField
           label="Phone Number"

@@ -129,6 +129,7 @@ export function MembershipPending({
               onChangeText={setScn}
               autoCapitalize="characters"
               autoCorrect={false}
+              hint="Check it carefully: a certificate issued with a wrong SCN cannot be corrected, only revoked."
             />
             <TextField
               label="Phone Number"
