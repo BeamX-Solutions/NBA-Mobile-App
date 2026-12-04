@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 
 import { ConfirmButton } from "@/components/confirm";
+import { ScnChangeRequests } from "@/components/scn-change-requests";
 import { Avatar } from "@/components/ui";
 import { formatDateTime } from "@/lib/format";
 import { supabase } from "@/lib/supabase";
@@ -20,6 +21,9 @@ import { useAsyncData } from "@/lib/use-async-data";
  * Rejected requests are listed too, below the pending ones, because the
  * member is told the reason and may resubmit, and an administrator asked
  * "why was I turned down" needs to see what they said.
+ *
+ * Approved members' requests to change their SCN are decided here too, in
+ * ScnChangeRequests below the membership queue.
  *
  * Decisions go through review_membership, never a direct update: the
  * membership columns are the branch's to set, and the function also refuses
@@ -137,6 +141,8 @@ export default function MembershipRequestsPage() {
           ) : null}
         </>
       )}
+
+      <ScnChangeRequests />
     </>
   );
 }

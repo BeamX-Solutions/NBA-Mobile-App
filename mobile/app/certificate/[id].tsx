@@ -36,7 +36,7 @@ interface CertificateDetail extends Certificate {
       chairman_signature_url: string | null;
       is_demo: boolean;
     } | null;
-    profiles: { full_name: string; scn: string | null } | null;
+    profiles: { full_name: string } | null;
   } | null;
 }
 
@@ -68,7 +68,7 @@ export default function CertificateDetailScreen() {
           // too or the whole query fails as ambiguous.
           '*, transactions!inner(rbin, document_type, parties, property_description, consideration, branch_id, user_id, ' +
             'branches(name, branch_code, chairman_name, chairman_signature_url, is_demo), ' +
-            'profiles!transactions_user_id_fkey(full_name, scn))',
+            'profiles!transactions_user_id_fkey(full_name))',
         )
         .eq('id', id)
         .eq('transactions.user_id', profile?.id ?? '')
@@ -128,7 +128,7 @@ export default function CertificateDetailScreen() {
         rbin: transaction.rbin,
         issuedAt: certificate.issued_at,
         practitionerName: transaction.profiles?.full_name ?? 'Practitioner',
-        scn: transaction.profiles?.scn ?? null,
+        scn: certificate.scn,
         parties: transaction.parties,
         propertyDescription: transaction.property_description,
         documentType: transaction.document_type as DocumentType,
@@ -210,7 +210,7 @@ export default function CertificateDetailScreen() {
             ? certificateParticulars({
                 practitionerName: transaction.profiles?.full_name ?? 'Not recorded',
                 rbin: transaction.rbin ?? 'Not issued',
-                scn: transaction.profiles?.scn ?? null,
+                scn: certificate.scn,
                 parties: transaction.parties,
                 propertyDescription: transaction.property_description,
                 documentType: transaction.document_type as DocumentType,

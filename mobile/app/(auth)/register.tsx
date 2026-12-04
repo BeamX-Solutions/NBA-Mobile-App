@@ -24,6 +24,7 @@ export default function RegisterScreen() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [scn, setScn] = useState('');
+  const [confirmScn, setConfirmScn] = useState('');
   const [branchCode, setBranchCode] = useState<string | ''>('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -68,6 +69,11 @@ export default function RegisterScreen() {
     }
     if (scn.trim() === '') {
       next.scn = 'Enter your Supreme Court Number.';
+    } else if (confirmScn.trim().toLowerCase() !== scn.trim().toLowerCase()) {
+      // Typed twice for the same reason a password is: it is printed on
+      // every certificate, and one issued with a wrong SCN cannot be
+      // corrected, only revoked (branch ruling, 4 December 2026).
+      next.confirmScn = 'The two SCNs do not match. Check it against your Call to Bar records.';
     }
     if (branchCode === '') {
       next.branchCode = 'Select the NBA branch you belong to.';
@@ -205,6 +211,26 @@ export default function RegisterScreen() {
           error={errors.scn}
         />
 
+        <TextField
+          label="Confirm SCN"
+          prefix="SCN-"
+          placeholder="Type it again"
+          autoCapitalize="characters"
+          autoCorrect={false}
+          value={confirmScn}
+          onChangeText={setConfirmScn}
+          error={errors.confirmScn}
+        />
+
+        <View style={styles.caution}>
+          <MaterialIcons name="warning-amber" size={18} color={palette.danger} />
+          <Text style={styles.cautionText}>
+            Check your SCN carefully. It is printed on every certificate issued to you, and a
+            certificate issued with a wrong SCN cannot be corrected. It can only be revoked, on
+            your application to your branch.
+          </Text>
+        </View>
+
         {/*
           Selected, not typed, and required. Every practitioner belongs to a
           branch, and the branch decides who verifies their payments and
@@ -272,6 +298,18 @@ export default function RegisterScreen() {
 }
 
 const styles = StyleSheet.create({
+  caution: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    alignItems: 'flex-start',
+    marginBottom: spacing.lg,
+  },
+  cautionText: {
+    flex: 1,
+    fontSize: fontSize.caption,
+    color: palette.danger,
+    lineHeight: 17,
+  },
   brand: {
     alignItems: 'center',
     marginBottom: spacing.md,

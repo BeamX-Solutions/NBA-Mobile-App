@@ -23,6 +23,8 @@ export const NOTIFICATION_KINDS: readonly NotificationKind[] = [
   'share_paid',
   'certificate_revoked',
   'certificate_restored',
+  'scn_change_approved',
+  'scn_change_rejected',
 ];
 
 export interface InboxNotification {
@@ -47,6 +49,8 @@ const presentation: Record<NotificationKind, { icon: IconName; tone: Notificatio
   share_paid: { icon: 'payments', tone: 'success' },
   certificate_revoked: { icon: 'gpp-bad', tone: 'danger' },
   certificate_restored: { icon: 'verified-user', tone: 'success' },
+  scn_change_approved: { icon: 'badge', tone: 'success' },
+  scn_change_rejected: { icon: 'badge', tone: 'danger' },
 };
 
 export function notificationPresentation(kind: NotificationKind) {

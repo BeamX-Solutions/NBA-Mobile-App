@@ -184,6 +184,11 @@ export interface Certificate {
   emailed_at: string | null;
   revoked_at: string | null;
   revocation_reason: string | null;
+  /**
+   * The practitioner's SCN when it was issued. Never changes, even when their
+   * profile SCN is later corrected (20261203100100_certificate_scn_snapshot).
+   */
+  scn: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -196,7 +201,30 @@ export type NotificationKind =
   | 'certificate_issued'
   | 'share_paid'
   | 'certificate_revoked'
-  | 'certificate_restored';
+  | 'certificate_restored'
+  | 'scn_change_approved'
+  | 'scn_change_rejected';
+
+export type ScnChangeStatus = 'pending' | 'approved' | 'rejected' | 'withdrawn';
+
+/**
+ * An approved member's request to change their SCN, decided by their branch
+ * (20261203100000_scn_change_requests). Written only through
+ * request_scn_change, withdraw_scn_change and review_scn_change.
+ */
+export interface ScnChangeRequest {
+  id: string;
+  user_id: string;
+  branch_id: string | null;
+  current_scn: string | null;
+  requested_scn: string;
+  reason: string;
+  status: ScnChangeStatus;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  rejection_reason: string | null;
+  created_at: string;
+}
 
 /**
  * Written only by database triggers. The owner may read their own and mark

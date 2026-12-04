@@ -70,7 +70,7 @@ export function AttentionBell() {
     }
 
     // A branch administrator. Both counts are scoped by RLS to their branch.
-    const [pending, rejected, requests] = await Promise.all([
+    const [pending, rejected, requests, scnRequests] = await Promise.all([
       supabase
         .from("transactions")
         .select("id", { count: "exact", head: true })
@@ -84,6 +84,10 @@ export function AttentionBell() {
         .select("id", { count: "exact", head: true })
         .eq("role", "branch_member")
         .eq("membership_status", "pending"),
+      supabase
+        .from("scn_change_requests")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "pending"),
     ]);
 
     return [
@@ -91,6 +95,11 @@ export function AttentionBell() {
         label: (requests.count ?? 0) === 1 ? "Membership request awaiting you" : "Membership requests awaiting you",
         href: "/membership-requests",
         count: requests.count ?? 0,
+      },
+      {
+        label: (scnRequests.count ?? 0) === 1 ? "SCN change awaiting you" : "SCN changes awaiting you",
+        href: "/membership-requests",
+        count: scnRequests.count ?? 0,
       },
       {
         label: (pending.count ?? 0) === 1 ? "Submission awaiting review" : "Submissions awaiting review",
